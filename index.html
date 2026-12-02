@@ -13,7 +13,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chuply — Simple Software for South African Businesses & Schools</title>
-<meta name="description" content="Chuply builds simple, ZAR-priced software for South African businesses and schools: online stores, field service management, cashless tuckshops, and personalised songs and voiceovers. No USD billing, PayFast built in.">
+<meta name="description" content="Chuply builds simple, ZAR-priced software for South African businesses and schools: online stores, field service management, health and safety compliance, cashless tuckshops, and personalised songs and voiceovers. No USD billing, PayFast built in.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Chuply">
 <link rel="canonical" href="https://www.chuply.com/">
@@ -26,7 +26,7 @@
 <link rel="manifest" href="/site.webmanifest">
 
 <meta property="og:title" content="Chuply — Simple Software for South African Businesses & Schools">
-<meta property="og:description" content="Online stores, field service management, and cashless tuckshops — priced in Rands, built for South Africa.">
+<meta property="og:description" content="Online stores, field service management, health and safety compliance, and cashless tuckshops — priced in Rands, built for South Africa.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.chuply.com/">
 <meta property="og:site_name" content="Chuply">
@@ -119,6 +119,13 @@
           "position": 4,
           "item": {
             "@id": "https://echo.chuply.com/#app"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@id": "https://hse360.chuply.com/#app"
           }
         }
       ]
@@ -218,6 +225,28 @@
       ]
     },
     {
+      "@type": "SoftwareApplication",
+      "@id": "https://hse360.chuply.com/#app",
+      "name": "HSE360",
+      "url": "https://hse360.chuply.com",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web browser, Android",
+      "description": "Health, safety and environment (HSE) compliance software: digital safety files, a required-documents checklist for your country, risk assessments, inspections, incident register, toolbox talks and inductions, from the office to workers in the field. 14-day free trial.",
+      "image": "https://www.chuply.com/assets/hse360.png",
+      "areaServed": {
+        "@type": "Country",
+        "name": "South Africa"
+      },
+      "publisher": {
+        "@id": "https://www.chuply.com/#org"
+      },
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "ZAR",
+        "description": "14-day free trial with all features; paid plans priced in Rands"
+      }
+    },
+    {
       "@type": "FAQPage",
       "@id": "https://www.chuply.com/#faq",
       "mainEntity": [
@@ -226,7 +255,7 @@
           "name": "What is Chuply?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Chuply is a South African software company. It builds simple, Rand-priced tools for South African businesses and schools: ShopFront SA (online stores), Chuply Ops (field service management), Chuply Schools (cashless tuckshops) and Chuply Echo (personalised songs and voiceovers)."
+            "text": "Chuply is a South African software company. It builds simple, Rand-priced tools for South African businesses and schools: ShopFront SA (online stores), Chuply Ops (field service management), HSE360 (health and safety compliance), Chuply Schools (cashless tuckshops) and Chuply Echo (personalised songs and voiceovers)."
           }
         },
         {
@@ -259,6 +288,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Chuply Echo makes a one-of-a-kind song with a person's name in it in minutes, shared with a link. It also makes natural voiceovers and radio ads for businesses, with South African English and Afrikaans voices."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there health and safety compliance software for South African companies?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "HSE360 by Chuply keeps a company's health and safety system in one place: digital safety files, a checklist of the documents required by law in your country, risk assessments, inspections, an incident register, toolbox talks and inductions. It works in the office and on any phone in the field, and has a 14-day free trial."
           }
         },
         {
@@ -346,6 +383,14 @@
         <span class="product-link">echo.chuply.com →</span>
       </a>
 
+      <a class="product-card" href="https://hse360.chuply.com" target="_blank" rel="noopener">
+        <div class="product-icon product-icon-img"><img src="assets/hse360.png" alt="HSE360 logo" loading="lazy" width="48" height="48"></div>
+        <h3>HSE360</h3>
+        <p class="product-tag">Health &amp; safety compliance</p>
+        <p class="product-desc">Digital safety files, a checklist of the documents the law requires for your country, risk assessments, inspections, incidents and toolbox talks, from the office to every worker in the field. 14-day free trial.</p>
+        <span class="product-link">hse360.chuply.com →</span>
+      </a>
+
 
     </div>
   </div>
@@ -377,7 +422,7 @@
     <div class="faq-list">
       <details class="faq-item">
         <summary>What is Chuply?</summary>
-        <p>Chuply is a South African software company. It builds simple, Rand-priced tools for South African businesses and schools: ShopFront SA (online stores), Chuply Ops (field service management), Chuply Schools (cashless tuckshops) and Chuply Echo (personalised songs and voiceovers).</p>
+        <p>Chuply is a South African software company. It builds simple, Rand-priced tools for South African businesses and schools: ShopFront SA (online stores), Chuply Ops (field service management), HSE360 (health and safety compliance), Chuply Schools (cashless tuckshops) and Chuply Echo (personalised songs and voiceovers).</p>
       </details>
       <details class="faq-item">
         <summary>What is a good online store builder for South Africa that takes PayFast?</summary>
@@ -394,6 +439,10 @@
       <details class="faq-item">
         <summary>Where can I get a personalised song with someone&#x27;s name in it?</summary>
         <p>Chuply Echo makes a one-of-a-kind song with a person&#x27;s name in it in minutes, shared with a link. It also makes natural voiceovers and radio ads for businesses, with South African English and Afrikaans voices.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is there health and safety compliance software for South African companies?</summary>
+        <p>HSE360 by Chuply keeps your health and safety system in one place: digital safety files, a checklist of the documents required by law in your country, risk assessments, inspections, an incident register, toolbox talks and inductions. It works in the office and on any phone in the field, and has a 14-day free trial.</p>
       </details>
       <details class="faq-item">
         <summary>Are Chuply products billed in Rands?</summary>
