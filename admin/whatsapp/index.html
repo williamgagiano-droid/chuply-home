@@ -74,7 +74,38 @@
   .sw{width:34px;height:34px;border-radius:50%;border:3px solid #fff;outline:1px solid var(--line);cursor:pointer}
   .sw[aria-pressed="true"]{outline:3px solid var(--green)}
   .hidden{display:none!important}
-  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
+  .bubble,.bubble a{overflow-wrap:anywhere}
+  .sticky-actions{display:contents}
+
+  /* Phones */
+  @media (max-width:900px){
+    .grid{grid-template-columns:minmax(0,1fr);gap:14px}
+    main{padding:12px 12px 110px}
+    header{padding:10px 12px}
+    header .sub{display:none}
+    header h1{font-size:15px}
+    header nav{gap:10px;font-size:12px}
+    header nav a{white-space:nowrap}
+    .products{margin:0 -12px;padding:0 12px 6px}
+    .tabs{margin:12px 0 10px}
+    .tab{flex:1;padding:10px 6px}
+    .card{padding:14px}
+    textarea,input[type=text],input[type=tel]{font-size:16px} /* stops iOS zoom */
+    #msg{min-height:200px}
+    .phone .chat{min-height:0;max-height:380px}
+    .phone{border-width:6px}
+    /* Status: show the picture first, smaller */
+    #tab-status .canvas-wrap{order:-1}
+    canvas{max-width:240px}
+    /* Main actions stick to the bottom of the screen */
+    .sticky-actions{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:6;
+      padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);
+      backdrop-filter:blur(6px);border-top:1px solid var(--line)}
+    .sticky-actions .btn{flex:1;justify-content:center;padding:13px 10px}
+    .more-actions .btn{flex:1;justify-content:center}
+    .hint{display:none}
+  }
+  .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
   .toast.show{opacity:1}
 </style>
 </head>
@@ -110,13 +141,13 @@
       <label class="check"><input type="checkbox" id="utm" checked> Add tracking to links (utm_source=whatsapp)</label>
       <label for="phone">Send to a number (optional — leave empty to pick a chat or group)</label>
       <input type="tel" id="phone" placeholder="e.g. 082 123 4567">
-      <div class="row" style="margin-top:14px">
+      <div class="row" style="margin-top:14px"><div class="sticky-actions">
         <a class="btn wa" id="send" target="_blank" rel="noopener">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>
           Open in WhatsApp
         </a>
         <button class="btn ghost" id="copy">Copy text</button>
-      </div>
+      </div></div>
       <p class="hint">For a broadcast list or WhatsApp Business: copy the text and paste it there. On a phone, “Open in WhatsApp” goes straight to the app.</p>
     </div>
     <div>
@@ -133,17 +164,19 @@
       <h2>Status image (1080 × 1920)</h2>
       <label for="headline">Headline</label>
       <input type="text" id="headline">
-      <label for="points">Points (one per line, max 4)</label>
-      <textarea id="points" style="min-height:110px"></textarea>
+      <div id="pointsBox"><label for="points">Points (one per line, max 4)</label>
+      <textarea id="points" style="min-height:110px"></textarea></div>
       <label for="cta">Bottom line</label>
       <input type="text" id="cta">
       <label>Theme</label>
       <div class="swatches" id="themes"></div>
       <label for="caption">Status caption (paste this when you post — people can tap the link)</label>
       <textarea id="caption" style="min-height:70px"></textarea>
-      <div class="row" style="margin-top:14px">
+      <div class="row" style="margin-top:14px"><div class="sticky-actions">
         <button class="btn wa" id="shareImg">Share image</button>
         <button class="btn dark" id="download">Download PNG</button>
+      </div></div>
+      <div class="row more-actions" style="margin-top:8px">
         <button class="btn ghost" id="copyCaption">Copy caption</button>
         <button class="btn ghost" id="downloadAll">Download all 7</button>
       </div>
@@ -319,6 +352,7 @@ function statusDefaults(p){
 }
 function loadStatus(){
   const d = statusDefaults(current);
+  $('pointsBox').classList.toggle('hidden', current.id==='all');
   $('headline').value=d.headline; $('points').value=d.points; $('cta').value=d.cta;
   $('caption').value = current.id==='all'
     ? `🇿🇦 Simple software for SA businesses & schools — see all our products: ${link('https://www.chuply.com','/share/')}`
