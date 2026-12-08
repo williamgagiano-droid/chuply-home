@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chuply WhatsApp Promo Kit</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../../favicon-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0f172a; --navy-2:#1e293b; --green:#16a34a; --green-2:#22c55e;
+    --wa:#25d366; --wa-dark:#075e54; --wa-bubble:#d9fdd3; --wa-bg:#efeae2;
+    --line:#e2e8f0; --dim:#64748b; --bg:#f8fafc; --radius:12px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--navy);background:var(--bg)}
+  header{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+  header img{width:32px;height:32px;border-radius:8px}
+  header h1{font-size:17px;margin:0;font-weight:700}
+  header .sub{font-size:12px;opacity:.65}
+  header nav{margin-left:auto;display:flex;gap:14px;font-size:13px}
+  header nav a{color:#cbd5e1;text-decoration:none}
+  header nav a:hover{color:#fff}
+  main{max-width:1200px;margin:0 auto;padding:20px}
+
+  .products{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+  .pbtn{flex:0 0 auto;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px 6px 6px;font:600 13px Inter;cursor:pointer;color:var(--navy)}
+  .pbtn img{width:28px;height:28px;border-radius:7px}
+  .pbtn.all{padding-left:14px}
+  .pbtn[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+  .tabs{display:flex;gap:4px;margin:18px 0 14px;border-bottom:1px solid var(--line)}
+  .tab{border:0;background:none;font:600 14px Inter;padding:10px 14px;cursor:pointer;color:var(--dim);border-bottom:2px solid transparent;margin-bottom:-1px}
+  .tab[aria-selected="true"]{color:var(--navy);border-color:var(--green)}
+
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+  @media (max-width:900px){.grid{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .card h2{font-size:14px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+  label{display:block;font-size:12px;font-weight:600;color:var(--dim);margin:12px 0 5px}
+  textarea,input[type=text],input[type=tel],select{width:100%;font:14px/1.5 Inter;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--navy);background:#fff}
+  textarea{min-height:230px;resize:vertical}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:600 12px Inter;cursor:pointer;color:var(--navy)}
+  .chip[aria-pressed="true"]{background:#dcfce7;border-color:var(--green);color:#14532d}
+  .btn{border:0;border-radius:8px;padding:10px 16px;font:700 14px Inter;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+  .btn.wa{background:var(--wa);color:#063;color:#fff}
+  .btn.wa:hover{background:#1ebe5b}
+  .btn.dark{background:var(--navy);color:#fff}
+  .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--navy)}
+  .check{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:10px;color:var(--navy)}
+  .hint{font-size:12px;color:var(--dim);margin-top:8px}
+  .count{font-size:12px;color:var(--dim);margin-left:auto}
+
+  /* WhatsApp phone preview */
+  .phone{border-radius:22px;overflow:hidden;border:8px solid var(--navy);background:var(--wa-bg);box-shadow:0 10px 30px rgba(15,23,42,.15)}
+  .phone .bar{background:var(--wa-dark);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+  .phone .bar .av{width:30px;height:30px;border-radius:50%;background:#cbd5e1}
+  .phone .chat{padding:14px 10px;min-height:340px;max-height:560px;overflow:auto;
+    background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px}
+  .bubble{background:var(--wa-bubble);border-radius:8px 0 8px 8px;padding:7px 9px 18px;margin-left:auto;max-width:92%;font-size:14px;line-height:1.4;white-space:pre-wrap;word-wrap:break-word;position:relative;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+  .bubble .t{position:absolute;right:8px;bottom:3px;font-size:10px;color:#667781}
+  .bubble a{color:#027eb5}
+  .linkprev{background:#c7eec0;border-radius:6px;padding:8px;margin-bottom:6px;font-size:12px;display:flex;gap:8px;align-items:center}
+  .linkprev img{width:42px;height:42px;border-radius:6px}
+  .linkprev b{display:block;font-size:13px}
+
+  /* Status */
+  .canvas-wrap{display:flex;justify-content:center}
+  canvas{width:100%;max-width:330px;aspect-ratio:9/16;border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.2);background:#ddd}
+  .swatches{display:flex;gap:8px}
+  .sw{width:34px;height:34px;border-radius:50%;border:3px solid #fff;outline:1px solid var(--line);cursor:pointer}
+  .sw[aria-pressed="true"]{outline:3px solid var(--green)}
+  .hidden{display:none!important}
+  .bubble,.bubble a{overflow-wrap:anywhere}
+  .sticky-actions{display:contents}
+
+  /* Phones */
+  @media (max-width:900px){
+    .grid{grid-template-columns:minmax(0,1fr);gap:14px}
+    main{padding:12px 12px 110px}
+    header{padding:10px 12px}
+    header .sub{display:none}
+    header h1{font-size:15px}
+    header nav{gap:10px;font-size:12px}
+    header nav a{white-space:nowrap}
+    .products{margin:0 -12px;padding:0 12px 6px}
+    .tabs{margin:12px 0 10px}
+    .tab{flex:1;padding:10px 6px}
+    .card{padding:14px}
+    textarea,input[type=text],input[type=tel]{font-size:16px} /* stops iOS zoom */
+    #msg{min-height:200px}
+    .phone .chat{min-height:0;max-height:380px}
+    .phone{border-width:6px}
+    /* Status: show the picture first, smaller */
+    #tab-status .canvas-wrap{order:-1}
+    canvas{max-width:240px}
+    /* Main actions stick to the bottom of the screen */
+    .sticky-actions{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:6;
+      padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);
+      backdrop-filter:blur(6px);border-top:1px solid var(--line)}
+    .sticky-actions .btn{flex:1;justify-content:center;padding:13px 10px}
+    .more-actions .btn{flex:1;justify-content:center}
+    .hint{display:none}
+  }
+  .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <img src="../../assets/chuply-logo.png" alt="">
+  <div>
+    <h1>WhatsApp Promo Kit</h1>
+    <div class="sub">Messages and Status images for every Chuply product</div>
+  </div>
+  <nav>
+    <a href="../">Ad Studio</a>
+    <a href="../../share/" target="_blank" rel="noopener">Share page ↗</a>
+  </nav>
+</header>
+
+<main>
+  <div class="products" id="products" role="toolbar" aria-label="Product"></div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-tab="msg">💬 Messages</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="status">🖼️ Status images</button>
+  </div>
+
+  <!-- MESSAGES -->
+  <section id="tab-msg" class="grid">
+    <div class="card">
+      <h2>Message</h2>
+      <div class="row" id="templates"></div>
+      <label for="msg">Edit before sending — WhatsApp formatting works: *bold*, _italic_, ~strike~</label>
+      <textarea id="msg"></textarea>
+      <div class="row" style="margin-top:6px"><span class="count" id="count"></span></div>
+      <label class="check"><input type="checkbox" id="utm" checked> Add tracking to links (utm_source=whatsapp)</label>
+      <label for="phone">Send to a number (optional — leave empty to pick a chat or group)</label>
+      <input type="tel" id="phone" placeholder="e.g. 082 123 4567">
+      <div class="row" style="margin-top:14px"><div class="sticky-actions">
+        <a class="btn wa" id="send" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>
+          Open in WhatsApp
+        </a>
+        <button class="btn ghost" id="copy">Copy text</button>
+      </div></div>
+      <p class="hint">For a broadcast list or WhatsApp Business: copy the text and paste it there. On a phone, “Open in WhatsApp” goes straight to the app.</p>
+    </div>
+    <div>
+      <div class="phone">
+        <div class="bar"><span class="av"></span>Preview</div>
+        <div class="chat"><div class="bubble" id="bubble"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATUS -->
+  <section id="tab-status" class="grid hidden">
+    <div class="card">
+      <h2>Status image (1080 × 1920)</h2>
+      <label for="headline">Headline</label>
+      <input type="text" id="headline">
+      <div id="pointsBox"><label for="points">Points (one per line, max 4)</label>
+      <textarea id="points" style="min-height:110px"></textarea></div>
+      <label for="cta">Bottom line</label>
+      <input type="text" id="cta">
+      <label>Theme</label>
+      <div class="swatches" id="themes"></div>
+      <label for="caption">Status caption (paste this when you post — people can tap the link)</label>
+      <textarea id="caption" style="min-height:70px"></textarea>
+      <div class="row" style="margin-top:14px"><div class="sticky-actions">
+        <button class="btn wa" id="shareImg">Share image</button>
+        <button class="btn dark" id="download">Download PNG</button>
+      </div></div>
+      <div class="row more-actions" style="margin-top:8px">
+        <button class="btn ghost" id="copyCaption">Copy caption</button>
+        <button class="btn ghost" id="downloadAll">Download all 7</button>
+      </div>
+      <p class="hint">On your phone, “Share image” opens the share sheet — pick WhatsApp → My status. On a computer, download and send it to your phone.</p>
+    </div>
+    <div class="canvas-wrap"><canvas id="canvas" width="1080" height="1920"></canvas></div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const UTM = 'utm_source=whatsapp&utm_medium=social&utm_campaign=chuply_promo';
+const PRODUCTS = [
+  { id:'ops', name:'Chuply Ops', url:'https://ops.chuply.com', logo:'ops.png', tag:'Field service management',
+    emoji:'🛠️', color:'#2563eb',
+    hook:'Still doing quotes and job cards on paper?',
+    points:['Quotes, work cards & invoices in one place','Get paid faster','ZAR and VAT ready','Built for SA contractors & trades'],
+    templates:{
+      'Quick intro': p=>`${p.emoji} *${p.name}* — job cards, quotes and invoices in one place.\n\nBuilt for South African contractors and trades. ZAR and VAT ready.\n\n👉 {link}`,
+      'Problem → fix': p=>`*${p.hook}* 📝\n\nWith *${p.name}* you go from quote ➜ work card ➜ invoice ➜ paid, all in one pipeline.\n\n✅ Looks professional to clients\n✅ Nothing falls through the cracks\n✅ Rands and VAT, no USD billing\n\nTry it: {link}`,
+      'Short': p=>`Plumbers, electricians, installers 🔧 — run your jobs from your phone with *${p.name}*. {link}`,
+    }},
+  { id:'shopfront', name:'Shopfront SA', url:'https://shopfront.chuply.com', logo:'shopfront.png', tag:'Sell online',
+    emoji:'🛍️', color:'#16a34a',
+    hook:'Your own online shop. Priced in Rands.',
+    points:['PayFast & Instant EFT built in','Local couriers included','No extra transaction fee','From R0/month'],
+    templates:{
+      'Quick intro': p=>`${p.emoji} *${p.name}* — your own online shop, made for South Africa.\n\nPayFast, Instant EFT and local couriers built in. From *R0/month*.\n\n👉 {link}`,
+      'Problem → fix': p=>`*Tired of paying in dollars for your online store?* 💸\n\n*${p.name}* is priced in Rands from R0/month, with:\n\n✅ PayFast & Instant EFT built in\n✅ Local couriers\n✅ No transaction fee stacked on top\n\nOpen your shop today: {link}`,
+      'Short': p=>`Selling on WhatsApp? Give your customers a proper shop 🛒 *${p.name}*, from R0/month: {link}`,
+    }},
+  { id:'schools', name:'Chuply Schools', url:'https://schools.chuply.com', logo:'schools.png', tag:'Cashless tuckshop payments',
+    emoji:'🏫', color:'#f59e0b',
+    hook:'A cashless tuckshop for your school',
+    points:['Students tap a QR card','Parents top up online via PayFast','Admins see every transaction','Free for up to 30 students'],
+    templates:{
+      'Quick intro': p=>`${p.emoji} *${p.name}* — cashless tuckshop payments.\n\nStudents tap a QR card, parents top up online via PayFast, and the school sees every transaction.\n\n*Free for up to 30 students.*\n👉 {link}`,
+      'For parents': p=>`Parents 👋 — no more lost tuckshop money.\n\nWith *${p.name}* your child taps a QR card and you top up online. You see what they buy.\n\nShare this with your school: {link}`,
+      'Short': p=>`Is your school still cash-only at the tuckshop? 🪙 Try *${p.name}* — free for up to 30 students: {link}`,
+    }},
+  { id:'echo', name:'Chuply Echo', url:'https://echo.chuply.com', logo:'echo.png', tag:'Personalised songs & voiceovers',
+    emoji:'🎵', color:'#a855f7',
+    hook:'A song with their name in it 🎵',
+    points:['One-of-a-kind song in minutes','Share it with a link','Birthdays, anniversaries, gifts','SA English & Afrikaans voiceovers'],
+    templates:{
+      'Quick intro': p=>`${p.emoji} *${p.name}* — make a one-of-a-kind song with someone's name in it.\n\nReady in minutes and shared with a link. Perfect for birthdays and gifts 🎁\n\n👉 {link}`,
+      'For business': p=>`Need a radio ad or voiceover? 🎙️\n\n*${p.name}* makes natural voiceovers and radio ads for your business, with South African English and Afrikaans voices.\n\n👉 {link}`,
+      'Short': p=>`Birthday coming up? 🎂 Give them a song with their name in it: {link}`,
+    }},
+  { id:'hse360', name:'HSE360', url:'https://hse360.chuply.com', logo:'hse360.png', tag:'Health & safety compliance',
+    emoji:'🦺', color:'#ea580c',
+    hook:'Is your safety file audit-ready?',
+    points:['Digital safety files','Legal documents checklist','Risk assessments & inspections','Works on any phone on site'],
+    templates:{
+      'Quick intro': p=>`${p.emoji} *${p.name}* — your health and safety system in one place.\n\nDigital safety files, risk assessments, inspections, incidents and toolbox talks, from the office to every worker on site.\n\n*14-day free trial* 👉 {link}`,
+      'Problem → fix': p=>`*${p.hook}* 📋\n\n*${p.name}* gives you a checklist of the documents the law requires, and keeps them all digital:\n\n✅ Safety files\n✅ Risk assessments & inspections\n✅ Incident register & toolbox talks\n\nStart a 14-day free trial: {link}`,
+      'Short': p=>`Contractors 🦺 — keep your safety file on your phone, not in a lever-arch file. *${p.name}*: {link}`,
+    }},
+  { id:'books', name:'Chuply Books', url:'https://books.chuply.com', logo:'books.png', tag:'Stories from African writers',
+    emoji:'📚', color:'#0d9488',
+    hook:'Stories by African writers, chapter by chapter',
+    points:['Serialized fiction from SA writers','Read chapter by chapter','Writers get paid by readers','Authors keep full copyright'],
+    templates:{
+      'For readers': p=>`${p.emoji} *Love a good story?*\n\n*${p.name}* has serialized fiction from South African writers — read chapter by chapter and support the authors directly.\n\n👉 {link}`,
+      'For writers': p=>`✍️ *Writers, get paid for your stories.*\n\nPublish your story chapter by chapter on *${p.name}*. Readers pay you directly and you keep *full copyright*.\n\nStart writing: {link}`,
+      'Short': p=>`New chapters from African writers every week 📖 *${p.name}*: {link}`,
+    }},
+];
+const ALL = { id:'all', name:'All products', url:'https://www.chuply.com', logo:'chuply-logo.png', emoji:'🇿🇦',
+  hook:'Simple software, built for South African businesses',
+  templates:{
+    'Full list': ()=>`🇿🇦 *Chuply* — simple software built for South Africa, priced in Rands.\n\n${PRODUCTS.map(p=>`${p.emoji} *${p.name}* — ${p.tag.toLowerCase()}\n${link(p.url)}`).join('\n\n')}\n\nSee everything: {link}`,
+    'Short': ()=>`🇿🇦 Chuply makes simple, Rand-priced software for SA businesses and schools: online shops, job cards, safety files, tuckshops, songs and stories. ${'{link}'}`,
+    'Share page': ()=>`Have a look at what we build at Chuply 👇 Online shops, job cards, safety compliance, cashless tuckshops, personalised songs and African fiction — all in Rands.\n\n{link}`,
+  }};
+
+const $ = id => document.getElementById(id);
+let current = ALL, currentTpl = null, theme = 0;
+
+function link(url, path=''){ const u = url + path; return $('utm')?.checked ? u + (u.includes('?')?'&':'?') + UTM : u; }
+function productLink(p, tplName){ return p.id==='all' ? (tplName==='Share page' ? link('https://www.chuply.com','/share/') : link(p.url)) : link(p.url); }
+
+// Product picker
+function renderProducts(){
+  const box = $('products'); box.innerHTML='';
+  [ALL, ...PRODUCTS].forEach(p=>{
+    const b = document.createElement('button');
+    b.className = 'pbtn' + (p.id==='all'?' all':'');
+    b.setAttribute('aria-pressed', p===current);
+    b.innerHTML = (p.id==='all' ? '🇿🇦 ' : `<img src="../../assets/${p.logo}" alt="">`) + p.name;
+    b.onclick = ()=>{ current=p; currentTpl=null; renderProducts(); renderTemplates(); loadStatus(); };
+    box.appendChild(b);
+  });
+}
+
+// Messages
+function renderTemplates(){
+  const box = $('templates'); box.innerHTML='';
+  const names = Object.keys(current.templates);
+  if(!currentTpl || !names.includes(currentTpl)) currentTpl = names[0];
+  names.forEach(n=>{
+    const c = document.createElement('button');
+    c.className='chip'; c.textContent=n; c.setAttribute('aria-pressed', n===currentTpl);
+    c.onclick=()=>{ currentTpl=n; renderTemplates(); };
+    box.appendChild(c);
+  });
+  $('msg').value = current.templates[currentTpl](current).replaceAll('{link}', productLink(current, currentTpl));
+  updatePreview();
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function waFormat(t){
+  return esc(t)
+    .replace(/(https?:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')
+    .replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,!?:]|$)/g,'$1<b>$2</b>')
+    .replace(/(^|[\s(])_([^_\n]+)_(?=[\s).,!?:]|$)/g,'$1<i>$2</i>')
+    .replace(/(^|[\s(])~([^~\n]+)~(?=[\s).,!?:]|$)/g,'$1<s>$2</s>');
+}
+function updatePreview(){
+  const t = $('msg').value;
+  const first = (t.match(/https?:\/\/[^\s]+/)||[])[0];
+  let prev = '';
+  if(first){
+    const p = [ALL,...PRODUCTS].find(x=>first.startsWith(x.url)) || ALL;
+    const host = new URL(first).host.replace(/^www\./,'');
+    prev = `<div class="linkprev"><img src="../../assets/${p.logo}" alt=""><span><b>${esc(p.name==='All products'?'Chuply':p.name)}</b>${esc(host)}</span></div>`;
+  }
+  const now = new Date();
+  $('bubble').innerHTML = prev + waFormat(t) + `<span class="t">${now.getHours()}:${String(now.getMinutes()).padStart(2,'0')} ✓✓</span>`;
+  $('count').textContent = t.length + ' characters';
+  let phone = $('phone').value.replace(/\D/g,'');
+  if(phone.startsWith('0')) phone = '27' + phone.slice(1);
+  $('send').href = `https://wa.me/${phone}?text=${encodeURIComponent(t)}`;
+}
+$('msg').addEventListener('input', updatePreview);
+$('phone').addEventListener('input', updatePreview);
+$('utm').addEventListener('change', ()=>{ renderTemplates(); loadStatus(); });
+$('copy').onclick = ()=> copy($('msg').value, 'Message copied');
+
+function copy(text, msg){
+  navigator.clipboard.writeText(text).then(()=>toast(msg), ()=>toast('Copy failed — select and copy manually'));
+}
+function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1800); }
+
+// Tabs
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected', x===t));
+  $('tab-msg').classList.toggle('hidden', t.dataset.tab!=='msg');
+  $('tab-status').classList.toggle('hidden', t.dataset.tab!=='status');
+  if(t.dataset.tab==='status') draw();
+});
+
+// Status images
+const THEMES = [
+  { name:'Navy', bg:['#0f172a','#1e293b'], text:'#ffffff', dim:'#cbd5e1', accent:'#22c55e', card:'rgba(255,255,255,0.06)' },
+  { name:'Green', bg:['#15803d','#16a34a'], text:'#ffffff', dim:'#dcfce7', accent:'#facc15', card:'rgba(255,255,255,0.12)' },
+  { name:'Light', bg:['#f8fafc','#e2e8f0'], text:'#0f172a', dim:'#475569', accent:'#16a34a', card:'rgba(15,23,42,0.05)' },
+  { name:'Product', bg:null, text:'#ffffff', dim:'rgba(255,255,255,0.85)', accent:'#ffffff', card:'rgba(255,255,255,0.14)' },
+];
+function renderThemes(){
+  const box=$('themes'); box.innerHTML='';
+  THEMES.forEach((t,i)=>{
+    const s=document.createElement('button'); s.className='sw'; s.title=t.name;
+    const c = t.bg ? t.bg : [current.color||'#16a34a', current.color||'#16a34a'];
+    s.style.background=`linear-gradient(135deg,${c[0]},${c[1]})`;
+    s.setAttribute('aria-pressed', i===theme);
+    s.onclick=()=>{theme=i; renderThemes(); draw();};
+    box.appendChild(s);
+  });
+}
+function statusDefaults(p){
+  if(p.id==='all') return { headline:p.hook, points:'', cta:'chuply.com' };
+  return { headline:p.hook, points:p.points.join('\n'), cta:p.url.replace('https://','') };
+}
+function loadStatus(){
+  const d = statusDefaults(current);
+  $('pointsBox').classList.toggle('hidden', current.id==='all');
+  $('headline').value=d.headline; $('points').value=d.points; $('cta').value=d.cta;
+  $('caption').value = current.id==='all'
+    ? `🇿🇦 Simple software for SA businesses & schools — see all our products: ${link('https://www.chuply.com','/share/')}`
+    : `${current.emoji} ${current.name} — ${current.tag}. ${link(current.url)}`;
+  renderThemes(); draw();
+}
+['headline','points','cta'].forEach(id=>$(id).addEventListener('input',draw));
+$('copyCaption').onclick=()=>copy($('caption').value,'Caption copied');
+
+const imgCache = {};
+function img(src){
+  if(!imgCache[src]) imgCache[src] = new Promise((res)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=()=>res(null); i.src='../../assets/'+src; });
+  return imgCache[src];
+}
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function wrap(ctx,text,maxW){
+  const words=text.split(/\s+/); const lines=[]; let line='';
+  for(const w of words){ const t=line?line+' '+w:w; if(ctx.measureText(t).width>maxW && line){lines.push(line); line=w;} else line=t; }
+  if(line) lines.push(line); return lines;
+}
+async function drawOn(canvas, p, opts, th){
+  await document.fonts.ready;
+  const ctx=canvas.getContext('2d'), W=1080, H=1920;
+  const bg = th.bg || [p.color||'#16a34a', shade(p.color||'#16a34a',-0.35)];
+  const g=ctx.createLinearGradient(0,0,W,H); g.addColorStop(0,bg[0]); g.addColorStop(1,bg[1]);
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  // soft circles
+  ctx.globalAlpha=0.08; ctx.fillStyle=th.text;
+  ctx.beginPath(); ctx.arc(W-80,260,300,0,7); ctx.fill();
+  ctx.beginPath(); ctx.arc(60,H-200,260,0,7); ctx.fill();
+  ctx.globalAlpha=1;
+  // brand header
+  const chuply = await img('chuply-logo.png');
+  if(chuply){ ctx.save(); roundRect(ctx,80,100,84,84,20); ctx.clip(); ctx.drawImage(chuply,80,100,84,84); ctx.restore(); }
+  ctx.fillStyle=th.text; ctx.font='800 46px Inter'; ctx.textBaseline='middle'; ctx.fillText('Chuply',186,144);
+  ctx.textBaseline='alphabetic';
+
+  let y;
+  if(p.id==='all'){
+    ctx.font='800 72px Inter'; ctx.fillStyle=th.text;
+    const lines=wrap(ctx,opts.headline,W-160).slice(0,3); y=340;
+    lines.forEach(l=>{ctx.fillText(l,80,y); y+=84;});
+    y+=20;
+    const cw=(W-160-40)/2, ch=280;
+    for(let i=0;i<PRODUCTS.length;i++){
+      const q=PRODUCTS[i], cx=80+(i%2)*(cw+40), cy=y+Math.floor(i/2)*(ch+28);
+      ctx.fillStyle=th.card; roundRect(ctx,cx,cy,cw,ch,32); ctx.fill();
+      const li=await img(q.logo);
+      if(li){ ctx.save(); roundRect(ctx,cx+36,cy+32,104,104,24); ctx.clip(); ctx.drawImage(li,cx+36,cy+32,104,104); ctx.restore(); }
+      ctx.fillStyle=th.text; ctx.font='800 40px Inter'; ctx.fillText(q.name,cx+36,cy+186);
+      ctx.fillStyle=th.dim; ctx.font='500 28px Inter';
+      wrap(ctx,q.tag,cw-72).slice(0,2).forEach((l,k)=>ctx.fillText(l,cx+36,cy+226+k*34));
+    }
+  } else {
+    const li=await img(p.logo);
+    if(li){ ctx.save(); ctx.shadowColor='rgba(0,0,0,.25)'; ctx.shadowBlur=40; ctx.shadowOffsetY=16;
+      roundRect(ctx,80,300,280,280,64); ctx.fillStyle='#fff'; ctx.fill(); ctx.restore();
+      ctx.save(); roundRect(ctx,80,300,280,280,64); ctx.clip(); ctx.drawImage(li,80,300,280,280); ctx.restore(); }
+    ctx.fillStyle=th.dim; ctx.font='700 40px Inter'; ctx.fillText(p.name.toUpperCase(),80,680);
+    ctx.fillStyle=th.text; ctx.font='800 92px Inter';
+    const lines=wrap(ctx,opts.headline,W-160).slice(0,4); y=800;
+    lines.forEach(l=>{ctx.fillText(l,80,y); y+=104;});
+    y+=40;
+    const pts=opts.points.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,4);
+    ctx.font='600 44px Inter';
+    for(const pt of pts){
+      ctx.fillStyle=th.accent; ctx.beginPath(); ctx.arc(104,y-15,24,0,7); ctx.fill();
+      ctx.strokeStyle = th.name==='Light'||th.name==='Navy' ? '#fff' : (th.bg? '#0f172a' : (p.color||'#16a34a'));
+      ctx.lineWidth=6; ctx.lineCap='round'; ctx.lineJoin='round';
+      ctx.beginPath(); ctx.moveTo(92,y-15); ctx.lineTo(101,y-5); ctx.lineTo(117,y-26); ctx.stroke();
+      ctx.fillStyle=th.text;
+      const pl=wrap(ctx,pt,W-240);
+      pl.forEach((l,k)=>ctx.fillText(l,150,y+k*54));
+      y+=pl.length*54+36;
+    }
+  }
+  // CTA pill
+  ctx.font='800 50px Inter';
+  const t=opts.cta, tw=Math.min(ctx.measureText(t).width, W-260), ph=120, pw=tw+120, px=(W-pw)/2, py=H-300;
+  ctx.fillStyle=th.accent; roundRect(ctx,px,py,pw,ph,60); ctx.fill();
+  ctx.fillStyle = th.name==='Product' ? (p.color||'#16a34a') : (th.name==='Green' ? '#14532d' : '#ffffff');
+  ctx.textAlign='center'; ctx.fillText(t,W/2,py+77,W-260);
+  ctx.fillStyle=th.dim; ctx.font='500 34px Inter'; ctx.fillText('Priced in Rands · Built for South Africa 🇿🇦',W/2,H-110);
+  ctx.textAlign='left';
+}
+function shade(hex,amt){ const n=parseInt(hex.slice(1),16); let r=n>>16,g=(n>>8)&255,b=n&255;
+  const f=v=>Math.max(0,Math.min(255,Math.round(v+(amt<0?v*amt:(255-v)*amt))));
+  return '#'+[f(r),f(g),f(b)].map(v=>v.toString(16).padStart(2,'0')).join(''); }
+let drawToken=0;
+async function draw(){ const tk=++drawToken; const off=document.createElement('canvas'); off.width=1080; off.height=1920;
+  await drawOn(off,current,{headline:$('headline').value,points:$('points').value,cta:$('cta').value},THEMES[theme]);
+  if(tk===drawToken) $('canvas').getContext('2d').drawImage(off,0,0); }
+function fileName(p){ return `chuply-whatsapp-status-${p.id}.png`; }
+function canvasBlob(c){ return new Promise(r=>c.toBlob(r,'image/png')); }
+function saveBlob(blob,name){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); }
+$('download').onclick=async()=>saveBlob(await canvasBlob($('canvas')), fileName(current));
+$('shareImg').onclick=async()=>{
+  const blob=await canvasBlob($('canvas')); const file=new File([blob],fileName(current),{type:'image/png'});
+  if(navigator.canShare && navigator.canShare({files:[file]})){
+    try{ await navigator.share({files:[file], text:$('caption').value}); }catch(e){}
+  } else { saveBlob(blob,fileName(current)); toast('Sharing images needs a phone — downloaded instead'); }
+};
+$('downloadAll').onclick=async()=>{
+  for(const p of [ALL,...PRODUCTS]){
+    const c=document.createElement('canvas'); c.width=1080; c.height=1920;
+    await drawOn(c,p,statusDefaults(p),THEMES[theme]);
+    saveBlob(await canvasBlob(c),fileName(p)); await new Promise(r=>setTimeout(r,400));
+  }
+  toast('Downloaded 7 images');
+};
+
+renderProducts(); renderTemplates(); loadStatus();
+</script>
+</body>
+</html>
