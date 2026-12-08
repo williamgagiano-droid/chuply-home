@@ -2,7 +2,7 @@
 
 Landing page for **chuply.com** — the main brand page linking to all Chuply products:
 
-- [ShopFront SA](https://shopfront.chuply.com) — online store builder
+- [Shopfront SA](https://shopfront.chuply.com) — online store builder
 - [Chuply Ops](https://ops.chuply.com) — field service management
 - [Chuply Schools](https://schools.chuply.com) — cashless tuckshop payments
 - [Chuply Summaries](https://summaries.chuply.com) — academic summaries
